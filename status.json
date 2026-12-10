@@ -1469,8 +1469,8 @@
       "template": "base-guarded-trader",
       "framework": "plain-ts",
       "lane": "journey",
-      "last_run": "2026-12-03",
-      "last_green": "2026-12-03",
+      "last_run": "2026-12-10",
+      "last_green": "2026-12-10",
       "result": "green",
       "failing_step": null,
       "log_excerpt": null,
@@ -1541,6 +1541,10 @@
         },
         {
           "date": "2026-12-03",
+          "result": "green"
+        },
+        {
+          "date": "2026-12-10",
           "result": "green"
         }
       ]
