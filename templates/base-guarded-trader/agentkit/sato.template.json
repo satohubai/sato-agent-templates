@@ -149,7 +149,7 @@
       "@satohub/kit": "0.1.1",
       "@coinbase/agentkit": "0.10.4",
       "viem": "2.38.3",
-      "tsx": "4.23.15",
+      "tsx": "4.23.16",
       "typescript": "5.9.3"
     }
   }
