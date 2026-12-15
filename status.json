@@ -294,8 +294,8 @@
       "template": "base-guarded-trader",
       "framework": "agentkit",
       "lane": "testnet",
-      "last_run": "2026-12-07",
-      "last_green": "2026-12-07",
+      "last_run": "2026-12-15",
+      "last_green": "2026-12-15",
       "result": "green",
       "failing_step": null,
       "log_excerpt": null,
@@ -351,6 +351,10 @@
         },
         {
           "date": "2026-12-07",
+          "result": "green"
+        },
+        {
+          "date": "2026-12-15",
           "result": "green"
         }
       ]
@@ -657,8 +661,8 @@
       "template": "base-guarded-trader",
       "framework": "ai-sdk",
       "lane": "testnet",
-      "last_run": "2026-12-07",
-      "last_green": "2026-12-07",
+      "last_run": "2026-12-15",
+      "last_green": "2026-12-15",
       "result": "green",
       "failing_step": null,
       "log_excerpt": null,
@@ -715,6 +719,10 @@
         },
         {
           "date": "2026-12-07",
+          "result": "green"
+        },
+        {
+          "date": "2026-12-15",
           "result": "green"
         }
       ]
@@ -1031,8 +1039,8 @@
       "template": "base-guarded-trader",
       "framework": "claude-agent-sdk",
       "lane": "testnet",
-      "last_run": "2026-12-07",
-      "last_green": "2026-12-07",
+      "last_run": "2026-12-15",
+      "last_green": "2026-12-15",
       "result": "green",
       "failing_step": null,
       "log_excerpt": null,
@@ -1091,6 +1099,10 @@
         },
         {
           "date": "2026-12-07",
+          "result": "green"
+        },
+        {
+          "date": "2026-12-15",
           "result": "green"
         }
       ]
@@ -1403,8 +1415,8 @@
       "template": "base-guarded-trader",
       "framework": "openai-agents",
       "lane": "testnet",
-      "last_run": "2026-12-07",
-      "last_green": "2026-12-07",
+      "last_run": "2026-12-15",
+      "last_green": "2026-12-15",
       "result": "green",
       "failing_step": null,
       "log_excerpt": null,
@@ -1461,6 +1473,10 @@
         },
         {
           "date": "2026-12-07",
+          "result": "green"
+        },
+        {
+          "date": "2026-12-15",
           "result": "green"
         }
       ]
@@ -1847,8 +1863,8 @@
       "template": "base-guarded-trader",
       "framework": "plain-ts",
       "lane": "testnet",
-      "last_run": "2026-12-07",
-      "last_green": "2026-12-07",
+      "last_run": "2026-12-15",
+      "last_green": "2026-12-15",
       "result": "green",
       "failing_step": null,
       "log_excerpt": null,
@@ -1903,6 +1919,10 @@
         },
         {
           "date": "2026-12-07",
+          "result": "green"
+        },
+        {
+          "date": "2026-12-15",
           "result": "green"
         }
       ]
@@ -3146,8 +3166,8 @@
       "template": "token-launch-prep",
       "framework": "plain-ts",
       "lane": "testnet",
-      "last_run": "2026-12-07",
-      "last_green": "2026-12-07",
+      "last_run": "2026-12-15",
+      "last_green": "2026-12-15",
       "result": "green",
       "failing_step": null,
       "log_excerpt": null,
@@ -3194,6 +3214,10 @@
         },
         {
           "date": "2026-12-07",
+          "result": "green"
+        },
+        {
+          "date": "2026-12-15",
           "result": "green"
         }
       ]
@@ -3496,8 +3520,8 @@
       "template": "treasury-monitor",
       "framework": "plain-ts",
       "lane": "testnet",
-      "last_run": "2026-12-07",
-      "last_green": "2026-12-07",
+      "last_run": "2026-12-15",
+      "last_green": "2026-12-15",
       "result": "green",
       "failing_step": null,
       "log_excerpt": null,
@@ -3552,6 +3576,10 @@
         },
         {
           "date": "2026-12-07",
+          "result": "green"
+        },
+        {
+          "date": "2026-12-15",
           "result": "green"
         }
       ]
@@ -3854,8 +3882,8 @@
       "template": "x402-seller",
       "framework": "plain-ts",
       "lane": "testnet",
-      "last_run": "2026-12-07",
-      "last_green": "2026-12-07",
+      "last_run": "2026-12-15",
+      "last_green": "2026-12-15",
       "result": "green",
       "failing_step": null,
       "log_excerpt": null,
@@ -3910,6 +3938,10 @@
         },
         {
           "date": "2026-12-07",
+          "result": "green"
+        },
+        {
+          "date": "2026-12-15",
           "result": "green"
         }
       ]
