@@ -5,11 +5,11 @@
       "template": "base-guarded-trader",
       "framework": "agentkit",
       "lane": "latest",
-      "last_run": "2026-12-24",
+      "last_run": "2026-12-25",
       "last_green": "2026-11-02",
       "result": "red",
       "failing_step": "resolve_latest",
-      "log_excerpt": "npm error     peer react-dom@\"^18.2.0 || 19.0.0-rc-de68d2f4-20241204 || ^19.0.0\" from next@16.5.3\nnpm error     node_modules/next\nnpm error       peerOptional next@\">=16.2.6\" from mppx@0.24.0\nnpm error       node_modules/mppx\nnpm error         peerOptional mppx@\">=0.17.0\" from viem@2.58.15\nnpm error         node_modules/viem\nnpm error       1 more (@x402/next)\nnpm error\nnpm error Fix the upstream dependency conflict, or retry\nnpm error this command with --force or --legacy-peer-deps\nnpm error to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-24T14_07_08_480Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-24T14_07_08_480Z-debug-0.log\nnode:internal/errors:983\n  const err = new Error(message);\n              ^\n\nError: Command failed: npm install @coinbase/agentkit@latest viem@latest --save-prod --save-exact --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org/\n    at genericNodeError (node:internal/errors:983:15)\n    at wrappedFn (node:internal/errors:537:14)\n    at checkExecSyncError (node:child_process:916:11)\n    at execFileSync (node:child_process:952:15)\n    at main (file:///home/runner/work/sato-agent-templates/sato-agent-templates/scripts/resolve-latest.mjs:164:5)\n    at file:///home/runner/work/sato-agent-templates/sato-agent-templates/scripts/resolve-latest.mjs:171:68\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {\n  status: 1,\n  signal: null,\n  output: [ null, null, null ],\n  pid: 2383,\n  stdout: null,\n  stderr: null\n}\n\nNode.js v22.24.0\n",
+      "log_excerpt": "npm error     peer react-dom@\"^18.2.0 || 19.0.0-rc-de68d2f4-20241204 || ^19.0.0\" from next@16.5.3\nnpm error     node_modules/next\nnpm error       peerOptional next@\">=16.2.6\" from mppx@0.24.2\nnpm error       node_modules/mppx\nnpm error         peerOptional mppx@\">=0.17.0\" from viem@2.58.15\nnpm error         node_modules/viem\nnpm error       1 more (@x402/next)\nnpm error\nnpm error Fix the upstream dependency conflict, or retry\nnpm error this command with --force or --legacy-peer-deps\nnpm error to accept an incorrect (and potentially broken) dependency resolution.\nnpm error\nnpm error\nnpm error For a full report see:\nnpm error /home/runner/.npm/_logs/2026-12-25T14_04_47_873Z-eresolve-report.txt\nnpm error A complete log of this run can be found in: /home/runner/.npm/_logs/2026-12-25T14_04_47_873Z-debug-0.log\nnode:internal/errors:983\n  const err = new Error(message);\n              ^\n\nError: Command failed: npm install @coinbase/agentkit@latest viem@latest --save-prod --save-exact --ignore-scripts --no-audit --no-fund --registry=https://registry.npmjs.org/\n    at genericNodeError (node:internal/errors:983:15)\n    at wrappedFn (node:internal/errors:537:14)\n    at checkExecSyncError (node:child_process:916:11)\n    at execFileSync (node:child_process:952:15)\n    at main (file:///home/runner/work/sato-agent-templates/sato-agent-templates/scripts/resolve-latest.mjs:164:5)\n    at file:///home/runner/work/sato-agent-templates/sato-agent-templates/scripts/resolve-latest.mjs:171:68\n    at ModuleJob.run (node:internal/modules/esm/module_job:343:25)\n    at async onImport.tracePromise.__proto__ (node:internal/modules/esm/loader:681:26)\n    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:117:5) {\n  status: 1,\n  signal: null,\n  output: [ null, null, null ],\n  pid: 2601,\n  stdout: null,\n  stderr: null\n}\n\nNode.js v22.24.0\n",
       "resolved": {
         "@coinbase/agentkit": "0.10.4",
         "@satohub/kit": "0.1.1",
@@ -28,10 +28,6 @@
       "held": [],
       "history": [
         {
-          "date": "2026-11-24",
-          "result": "red"
-        },
-        {
           "date": "2026-11-25",
           "result": "red"
         },
@@ -146,6 +142,10 @@
         {
           "date": "2026-12-24",
           "result": "red"
+        },
+        {
+          "date": "2026-12-25",
+          "result": "red"
         }
       ]
     },
@@ -153,8 +153,8 @@
       "template": "base-guarded-trader",
       "framework": "agentkit",
       "lane": "pinned",
-      "last_run": "2026-12-24",
-      "last_green": "2026-12-24",
+      "last_run": "2026-12-25",
+      "last_green": "2026-12-25",
       "result": "green",
       "failing_step": null,
       "log_excerpt": null,
@@ -169,10 +169,6 @@
       "attribution": null,
       "history": [
         {
-          "date": "2026-11-24",
-          "result": "green"
-        },
-        {
           "date": "2026-11-25",
           "result": "green"
         },
@@ -286,6 +282,10 @@
         },
         {
           "date": "2026-12-24",
+          "result": "green"
+        },
+        {
+          "date": "2026-12-25",
           "result": "green"
         }
       ]
@@ -367,8 +367,8 @@
       "template": "base-guarded-trader",
       "framework": "ai-sdk",
       "lane": "latest",
-      "last_run": "2026-12-24",
-      "last_green": "2026-12-24",
+      "last_run": "2026-12-25",
+      "last_green": "2026-12-25",
       "result": "green",
       "failing_step": null,
       "log_excerpt": null,
@@ -398,10 +398,6 @@
       ],
       "history": [
         {
-          "date": "2026-11-24",
-          "result": "green"
-        },
-        {
           "date": "2026-11-25",
           "result": "green"
         },
@@ -516,6 +512,10 @@
         {
           "date": "2026-12-24",
           "result": "green"
+        },
+        {
+          "date": "2026-12-25",
+          "result": "green"
         }
       ]
     },
@@ -523,8 +523,8 @@
       "template": "base-guarded-trader",
       "framework": "ai-sdk",
       "lane": "pinned",
-      "last_run": "2026-12-24",
-      "last_green": "2026-12-24",
+      "last_run": "2026-12-25",
+      "last_green": "2026-12-25",
       "result": "green",
       "failing_step": null,
       "log_excerpt": null,
@@ -540,10 +540,6 @@
       "attribution": null,
       "history": [
         {
-          "date": "2026-11-24",
-          "result": "green"
-        },
-        {
           "date": "2026-11-25",
           "result": "green"
         },
@@ -657,6 +653,10 @@
         },
         {
           "date": "2026-12-24",
+          "result": "green"
+        },
+        {
+          "date": "2026-12-25",
           "result": "green"
         }
       ]
@@ -739,8 +739,8 @@
       "template": "base-guarded-trader",
       "framework": "claude-agent-sdk",
       "lane": "latest",
-      "last_run": "2026-12-24",
-      "last_green": "2026-12-24",
+      "last_run": "2026-12-25",
+      "last_green": "2026-12-25",
       "result": "green",
       "failing_step": null,
       "log_excerpt": null,
@@ -778,10 +778,6 @@
       ],
       "history": [
         {
-          "date": "2026-11-24",
-          "result": "green"
-        },
-        {
           "date": "2026-11-25",
           "result": "green"
         },
@@ -896,6 +892,10 @@
         {
           "date": "2026-12-24",
           "result": "green"
+        },
+        {
+          "date": "2026-12-25",
+          "result": "green"
         }
       ]
     },
@@ -903,8 +903,8 @@
       "template": "base-guarded-trader",
       "framework": "claude-agent-sdk",
       "lane": "pinned",
-      "last_run": "2026-12-24",
-      "last_green": "2026-12-24",
+      "last_run": "2026-12-25",
+      "last_green": "2026-12-25",
       "result": "green",
       "failing_step": null,
       "log_excerpt": null,
@@ -922,10 +922,6 @@
       "attribution": null,
       "history": [
         {
-          "date": "2026-11-24",
-          "result": "green"
-        },
-        {
           "date": "2026-11-25",
           "result": "green"
         },
@@ -1039,6 +1035,10 @@
         },
         {
           "date": "2026-12-24",
+          "result": "green"
+        },
+        {
+          "date": "2026-12-25",
           "result": "green"
         }
       ]
@@ -1123,8 +1123,8 @@
       "template": "base-guarded-trader",
       "framework": "openai-agents",
       "lane": "latest",
-      "last_run": "2026-12-24",
-      "last_green": "2026-12-24",
+      "last_run": "2026-12-25",
+      "last_green": "2026-12-25",
       "result": "green",
       "failing_step": null,
       "log_excerpt": null,
@@ -1160,10 +1160,6 @@
       ],
       "history": [
         {
-          "date": "2026-11-24",
-          "result": "green"
-        },
-        {
           "date": "2026-11-25",
           "result": "green"
         },
@@ -1278,6 +1274,10 @@
         {
           "date": "2026-12-24",
           "result": "green"
+        },
+        {
+          "date": "2026-12-25",
+          "result": "green"
         }
       ]
     },
@@ -1285,8 +1285,8 @@
       "template": "base-guarded-trader",
       "framework": "openai-agents",
       "lane": "pinned",
-      "last_run": "2026-12-24",
-      "last_green": "2026-12-24",
+      "last_run": "2026-12-25",
+      "last_green": "2026-12-25",
       "result": "green",
       "failing_step": null,
       "log_excerpt": null,
@@ -1302,10 +1302,6 @@
       "attribution": null,
       "history": [
         {
-          "date": "2026-11-24",
-          "result": "green"
-        },
-        {
           "date": "2026-11-25",
           "result": "green"
         },
@@ -1419,6 +1415,10 @@
         },
         {
           "date": "2026-12-24",
+          "result": "green"
+        },
+        {
+          "date": "2026-12-25",
           "result": "green"
         }
       ]
@@ -1593,8 +1593,8 @@
       "template": "base-guarded-trader",
       "framework": "plain-ts",
       "lane": "latest",
-      "last_run": "2026-12-24",
-      "last_green": "2026-12-24",
+      "last_run": "2026-12-25",
+      "last_green": "2026-12-25",
       "result": "green",
       "failing_step": null,
       "log_excerpt": null,
@@ -1622,10 +1622,6 @@
       ],
       "history": [
         {
-          "date": "2026-11-24",
-          "result": "green"
-        },
-        {
           "date": "2026-11-25",
           "result": "green"
         },
@@ -1740,6 +1736,10 @@
         {
           "date": "2026-12-24",
           "result": "green"
+        },
+        {
+          "date": "2026-12-25",
+          "result": "green"
         }
       ]
     },
@@ -1747,8 +1747,8 @@
       "template": "base-guarded-trader",
       "framework": "plain-ts",
       "lane": "pinned",
-      "last_run": "2026-12-24",
-      "last_green": "2026-12-24",
+      "last_run": "2026-12-25",
+      "last_green": "2026-12-25",
       "result": "green",
       "failing_step": null,
       "log_excerpt": null,
@@ -1762,10 +1762,6 @@
       "attribution": null,
       "history": [
         {
-          "date": "2026-11-24",
-          "result": "green"
-        },
-        {
           "date": "2026-11-25",
           "result": "green"
         },
@@ -1879,6 +1875,10 @@
         },
         {
           "date": "2026-12-24",
+          "result": "green"
+        },
+        {
+          "date": "2026-12-25",
           "result": "green"
         }
       ]
@@ -1959,8 +1959,8 @@
       "template": "persona-agent",
       "framework": "claude-agent-sdk",
       "lane": "latest",
-      "last_run": "2026-12-24",
-      "last_green": "2026-12-24",
+      "last_run": "2026-12-25",
+      "last_green": "2026-12-25",
       "result": "green",
       "failing_step": null,
       "log_excerpt": null,
@@ -1998,10 +1998,6 @@
       ],
       "history": [
         {
-          "date": "2026-11-24",
-          "result": "green"
-        },
-        {
           "date": "2026-11-25",
           "result": "green"
         },
@@ -2116,6 +2112,10 @@
         {
           "date": "2026-12-24",
           "result": "green"
+        },
+        {
+          "date": "2026-12-25",
+          "result": "green"
         }
       ]
     },
@@ -2123,8 +2123,8 @@
       "template": "persona-agent",
       "framework": "claude-agent-sdk",
       "lane": "pinned",
-      "last_run": "2026-12-24",
-      "last_green": "2026-12-24",
+      "last_run": "2026-12-25",
+      "last_green": "2026-12-25",
       "result": "green",
       "failing_step": null,
       "log_excerpt": null,
@@ -2142,10 +2142,6 @@
       "attribution": null,
       "history": [
         {
-          "date": "2026-11-24",
-          "result": "green"
-        },
-        {
           "date": "2026-11-25",
           "result": "green"
         },
@@ -2260,6 +2256,10 @@
         {
           "date": "2026-12-24",
           "result": "green"
+        },
+        {
+          "date": "2026-12-25",
+          "result": "green"
         }
       ]
     },
@@ -2267,8 +2267,8 @@
       "template": "research-report",
       "framework": "plain-ts",
       "lane": "latest",
-      "last_run": "2026-12-24",
-      "last_green": "2026-12-24",
+      "last_run": "2026-12-25",
+      "last_green": "2026-12-25",
       "result": "green",
       "failing_step": null,
       "log_excerpt": null,
@@ -2296,10 +2296,6 @@
       ],
       "history": [
         {
-          "date": "2026-11-24",
-          "result": "green"
-        },
-        {
           "date": "2026-11-25",
           "result": "green"
         },
@@ -2414,6 +2410,10 @@
         {
           "date": "2026-12-24",
           "result": "green"
+        },
+        {
+          "date": "2026-12-25",
+          "result": "green"
         }
       ]
     },
@@ -2421,8 +2421,8 @@
       "template": "research-report",
       "framework": "plain-ts",
       "lane": "pinned",
-      "last_run": "2026-12-24",
-      "last_green": "2026-12-24",
+      "last_run": "2026-12-25",
+      "last_green": "2026-12-25",
       "result": "green",
       "failing_step": null,
       "log_excerpt": null,
@@ -2436,10 +2436,6 @@
       "attribution": null,
       "history": [
         {
-          "date": "2026-11-24",
-          "result": "green"
-        },
-        {
           "date": "2026-11-25",
           "result": "green"
         },
@@ -2554,6 +2550,10 @@
         {
           "date": "2026-12-24",
           "result": "green"
+        },
+        {
+          "date": "2026-12-25",
+          "result": "green"
         }
       ]
     },
@@ -2561,11 +2561,11 @@
       "template": "solana-guarded-swapper",
       "framework": "plain-ts",
       "lane": "latest",
-      "last_run": "2026-12-24",
+      "last_run": "2026-12-25",
       "last_green": "2026-10-12",
       "result": "red",
       "failing_step": "test",
-      "log_excerpt": "# Subtest: watch: a drop at or past the threshold fires, below it does not, and no reference or no price never fires\nok 71 - watch: a drop at or past the threshold fires, below it does not, and no reference or no price never fires\n  ---\n  duration_ms: 0.249005\n  type: 'test'\n  ...\n# Subtest: watch: state round-trips and a corrupt state file is an error, not a silent reset\nok 72 - watch: state round-trips and a corrupt state file is an error, not a silent reset\n  ---\n  duration_ms: 0.651263\n  type: 'test'\n  ...\n# Subtest: spend: totals add up within a UTC day, reset on the next, and persist to the ledger file\nok 73 - spend: totals add up within a UTC day, reset on the next, and persist to the ledger file\n  ---\n  duration_ms: 0.922936\n  type: 'test'\n  ...\n# Subtest: spend: a ledger file that cannot be read makes the total unknown, and the pre-flight refuses on unknown\nok 74 - spend: a ledger file that cannot be read makes the total unknown, and the pre-flight refuses on unknown\n  ---\n  duration_ms: 0.818975\n  type: 'test'\n  ...\n# Subtest: spend: the larger of the kit's executed total and this agent's prepared total counts\nok 75 - spend: the larger of the kit's executed total and this agent's prepared total counts\n  ---\n  duration_ms: 0.404181\n  type: 'test'\n  ...\n1..75\n# tests 75\n# suites 0\n# pass 73\n# fail 1\n# cancelled 0\n# skipped 1\n# todo 0\n# duration_ms 2161.326805\n",
+      "log_excerpt": "# Subtest: watch: a drop at or past the threshold fires, below it does not, and no reference or no price never fires\nok 71 - watch: a drop at or past the threshold fires, below it does not, and no reference or no price never fires\n  ---\n  duration_ms: 0.280991\n  type: 'test'\n  ...\n# Subtest: watch: state round-trips and a corrupt state file is an error, not a silent reset\nok 72 - watch: state round-trips and a corrupt state file is an error, not a silent reset\n  ---\n  duration_ms: 0.778665\n  type: 'test'\n  ...\n# Subtest: spend: totals add up within a UTC day, reset on the next, and persist to the ledger file\nok 73 - spend: totals add up within a UTC day, reset on the next, and persist to the ledger file\n  ---\n  duration_ms: 1.208463\n  type: 'test'\n  ...\n# Subtest: spend: a ledger file that cannot be read makes the total unknown, and the pre-flight refuses on unknown\nok 74 - spend: a ledger file that cannot be read makes the total unknown, and the pre-flight refuses on unknown\n  ---\n  duration_ms: 1.11187\n  type: 'test'\n  ...\n# Subtest: spend: the larger of the kit's executed total and this agent's prepared total counts\nok 75 - spend: the larger of the kit's executed total and this agent's prepared total counts\n  ---\n  duration_ms: 0.497163\n  type: 'test'\n  ...\n1..75\n# tests 75\n# suites 0\n# pass 73\n# fail 1\n# cancelled 0\n# skipped 1\n# todo 0\n# duration_ms 2843.518988\n",
       "resolved": {
         "@satohub/kit": "0.1.1",
         "@solana/kit": "8.7.0",
@@ -2634,10 +2634,6 @@
       ],
       "history": [
         {
-          "date": "2026-11-24",
-          "result": "red"
-        },
-        {
           "date": "2026-11-25",
           "result": "red"
         },
@@ -2752,6 +2748,10 @@
         {
           "date": "2026-12-24",
           "result": "red"
+        },
+        {
+          "date": "2026-12-25",
+          "result": "red"
         }
       ]
     },
@@ -2759,8 +2759,8 @@
       "template": "solana-guarded-swapper",
       "framework": "plain-ts",
       "lane": "pinned",
-      "last_run": "2026-12-24",
-      "last_green": "2026-12-24",
+      "last_run": "2026-12-25",
+      "last_green": "2026-12-25",
       "result": "green",
       "failing_step": null,
       "log_excerpt": null,
@@ -2775,10 +2775,6 @@
       "attribution": null,
       "history": [
         {
-          "date": "2026-11-24",
-          "result": "green"
-        },
-        {
           "date": "2026-11-25",
           "result": "green"
         },
@@ -2893,6 +2889,10 @@
         {
           "date": "2026-12-24",
           "result": "green"
+        },
+        {
+          "date": "2026-12-25",
+          "result": "green"
         }
       ]
     },
@@ -2900,8 +2900,8 @@
       "template": "token-launch-prep",
       "framework": "plain-ts",
       "lane": "latest",
-      "last_run": "2026-12-24",
-      "last_green": "2026-12-24",
+      "last_run": "2026-12-25",
+      "last_green": "2026-12-25",
       "result": "green",
       "failing_step": null,
       "log_excerpt": null,
@@ -2929,10 +2929,6 @@
       ],
       "history": [
         {
-          "date": "2026-11-24",
-          "result": "green"
-        },
-        {
           "date": "2026-11-25",
           "result": "green"
         },
@@ -3047,6 +3043,10 @@
         {
           "date": "2026-12-24",
           "result": "green"
+        },
+        {
+          "date": "2026-12-25",
+          "result": "green"
         }
       ]
     },
@@ -3054,8 +3054,8 @@
       "template": "token-launch-prep",
       "framework": "plain-ts",
       "lane": "pinned",
-      "last_run": "2026-12-24",
-      "last_green": "2026-12-24",
+      "last_run": "2026-12-25",
+      "last_green": "2026-12-25",
       "result": "green",
       "failing_step": null,
       "log_excerpt": null,
@@ -3069,10 +3069,6 @@
       "attribution": null,
       "history": [
         {
-          "date": "2026-11-24",
-          "result": "green"
-        },
-        {
           "date": "2026-11-25",
           "result": "green"
         },
@@ -3186,6 +3182,10 @@
         },
         {
           "date": "2026-12-24",
+          "result": "green"
+        },
+        {
+          "date": "2026-12-25",
           "result": "green"
         }
       ]
@@ -3258,8 +3258,8 @@
       "template": "treasury-monitor",
       "framework": "plain-ts",
       "lane": "latest",
-      "last_run": "2026-12-24",
-      "last_green": "2026-12-24",
+      "last_run": "2026-12-25",
+      "last_green": "2026-12-25",
       "result": "green",
       "failing_step": null,
       "log_excerpt": null,
@@ -3287,10 +3287,6 @@
       ],
       "history": [
         {
-          "date": "2026-11-24",
-          "result": "green"
-        },
-        {
           "date": "2026-11-25",
           "result": "green"
         },
@@ -3405,6 +3401,10 @@
         {
           "date": "2026-12-24",
           "result": "green"
+        },
+        {
+          "date": "2026-12-25",
+          "result": "green"
         }
       ]
     },
@@ -3412,8 +3412,8 @@
       "template": "treasury-monitor",
       "framework": "plain-ts",
       "lane": "pinned",
-      "last_run": "2026-12-24",
-      "last_green": "2026-12-24",
+      "last_run": "2026-12-25",
+      "last_green": "2026-12-25",
       "result": "green",
       "failing_step": null,
       "log_excerpt": null,
@@ -3427,10 +3427,6 @@
       "attribution": null,
       "history": [
         {
-          "date": "2026-11-24",
-          "result": "green"
-        },
-        {
           "date": "2026-11-25",
           "result": "green"
         },
@@ -3544,6 +3540,10 @@
         },
         {
           "date": "2026-12-24",
+          "result": "green"
+        },
+        {
+          "date": "2026-12-25",
           "result": "green"
         }
       ]
@@ -3624,8 +3624,8 @@
       "template": "x402-seller",
       "framework": "plain-ts",
       "lane": "latest",
-      "last_run": "2026-12-24",
-      "last_green": "2026-12-24",
+      "last_run": "2026-12-25",
+      "last_green": "2026-12-25",
       "result": "green",
       "failing_step": null,
       "log_excerpt": null,
@@ -3653,10 +3653,6 @@
       ],
       "history": [
         {
-          "date": "2026-11-24",
-          "result": "green"
-        },
-        {
           "date": "2026-11-25",
           "result": "green"
         },
@@ -3771,6 +3767,10 @@
         {
           "date": "2026-12-24",
           "result": "green"
+        },
+        {
+          "date": "2026-12-25",
+          "result": "green"
         }
       ]
     },
@@ -3778,8 +3778,8 @@
       "template": "x402-seller",
       "framework": "plain-ts",
       "lane": "pinned",
-      "last_run": "2026-12-24",
-      "last_green": "2026-12-24",
+      "last_run": "2026-12-25",
+      "last_green": "2026-12-25",
       "result": "green",
       "failing_step": null,
       "log_excerpt": null,
@@ -3793,10 +3793,6 @@
       "attribution": null,
       "history": [
         {
-          "date": "2026-11-24",
-          "result": "green"
-        },
-        {
           "date": "2026-11-25",
           "result": "green"
         },
@@ -3910,6 +3906,10 @@
         },
         {
           "date": "2026-12-24",
+          "result": "green"
+        },
+        {
+          "date": "2026-12-25",
           "result": "green"
         }
       ]
