@@ -84,7 +84,7 @@ A `sato.policy/v1` file. This template prepares nothing and has no signer, so no
 | `src/kit-io.ts` | the kit action id and input shapes, in one place |
 | `src/fixtures.ts` | the offline RPC transport; anything unrecorded throws |
 | `fixtures/` | recorded RPC answers and scenario inputs with recorded model replies |
-| `vendor/` | a preview build of `@satohub/kit`, until it is published to npm |
+| `vendor/` | a vendored build of `@satohub/kit`, which is also published on npm |
 | `sato.template.json` | the `sato.template/v1` manifest |
 
 ## Credits

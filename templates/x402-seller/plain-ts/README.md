@@ -103,4 +103,4 @@ Which catalogues exist, what they accept and when they index changes; read their
 | `src/listing.ts` | the discovery listing file |
 | `src/kit-io.ts` | the one place kit action ids and shapes are named |
 | `policy.json` | a `sato.policy/v1` file with a refusing default (`unknown_verdict: refuse`) |
-| `vendor/` | the vendored `@satohub/kit` preview build |
+| `vendor/` | the vendored `@satohub/kit` build |

@@ -6,7 +6,7 @@ The same agent as [`base-guarded-trader/plain-ts`](../plain-ts), hosted by the [
 
 The model only sees the kit's tools. It holds no key and builds no transaction itself.
 
-> **The kit is vendored.** `@satohub/kit` 0.1.1 is installed from `vendor/`, a build of the source commit named in `vendor/README.md`; `package.json` installs it from there. When the kit is published, this template moves to the npm package at an exact version.
+> **The kit is vendored.** `@satohub/kit` 0.1.1 is installed from `vendor/`, a build of the source commit named in `vendor/README.md`; `package.json` installs it from there. The kit is published on npm; this template still installs the vendored build.
 
 **The kit's pre-flight explains every refusal; enforcement lives in the signer.** `policy.json` is read in this process, so anyone who can edit the process can edit the policy. On testnet the managed wallet enforces its own policy where the key lives.
 
@@ -152,7 +152,7 @@ What it does not do:
 | `src/fixtures.ts` | the offline transport and fetch; anything unrecorded throws |
 | `scripts/fork-check.ts` | the nightly fork check at block 51800000 (`npm run fork-check`) |
 | `fixtures/` | recorded RPC answers and venue quotes |
-| `vendor/` | a preview build of `@satohub/kit`, until it is published to npm |
+| `vendor/` | a vendored build of `@satohub/kit`, which is also published on npm |
 | `sato.template.json` | the `sato.template/v1` manifest |
 
 ## Credits

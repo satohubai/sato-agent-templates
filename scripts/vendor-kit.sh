@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Rebuild the vendored @satohub/kit tarball from a ref of
-# satohubai/sato-hub-integrations, until the kit is published to npm.
+# satohubai/sato-hub-integrations. The kit is also published on npm.
 #
 #   scripts/vendor-kit.sh <ref> [template-dir ...]
 #
@@ -45,7 +45,7 @@ for dir in "$@"; do
   cat > "$dir/vendor/README.md" <<MD
 # vendor/
 
-Preview build of @satohub/kit, vendored until the package is published to npm; built from satohubai/sato-hub-integrations@${SHA}.
+Vendored build of @satohub/kit (the package is also published on npm); built from satohubai/sato-hub-integrations@${SHA}.
 
 Rebuild with \`scripts/vendor-kit.sh <ref>\` at the root of satohubai/sato-agent-templates.
 MD

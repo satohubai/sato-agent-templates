@@ -92,6 +92,6 @@ A green entry means the action passed tonight's checks on that date. It is not a
 
 ## Updating the kit
 
-Until `@satohub/kit` is published to npm, each template vendors a preview tarball in `vendor/`. `scripts/vendor-kit.sh <ref>` rebuilds it from `satohubai/sato-hub-integrations` at that ref.
+`@satohub/kit` is published on npm. Most templates still install a vendored 0.1.1 tarball from `vendor/`. `scripts/vendor-kit.sh <ref>` rebuilds it from `satohubai/sato-hub-integrations` at that ref.
 
 Licensed MIT.
