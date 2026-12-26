@@ -8,6 +8,8 @@ Onchain-agent templates built on the Sato Kit (`@satohub/kit`). Every template h
 - The default network is a local fork. No template here signs on mainnet.
 - No secrets live in this repository. The nightly checks run with none.
 
+Looking for a ready-made agent instead of a template? [Sato Agent](https://satohub.ai/kit): the onchain agent kit. One install gives any AI agent its own wallet, swaps, Hyperliquid perps, x402 payments and purchases, inside limits its owner sets.
+
 ## Templates
 
 | Template | Framework | What it does | Last green |
