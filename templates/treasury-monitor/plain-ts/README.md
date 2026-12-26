@@ -86,7 +86,7 @@ A `sato.policy/v1` file. This template prepares nothing and has no signer, so no
 | `src/fixtures.ts` | the offline RPC transport; anything unrecorded throws |
 | `scripts/fork-check.ts` | the nightly fork check at block 51800000 |
 | `fixtures/` | recorded RPC answers and scenario inputs |
-| `vendor/` | a preview build of `@satohub/kit`, until it is published to npm |
+| `vendor/` | a vendored build of `@satohub/kit`, which is also published on npm |
 | `sato.template.json` | the `sato.template/v1` manifest |
 
 ## Credits
