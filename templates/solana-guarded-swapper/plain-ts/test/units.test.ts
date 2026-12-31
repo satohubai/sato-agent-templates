@@ -5,6 +5,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parsePolicyFile } from "@satohub/kit";
 import { parseArgs, parseConfig, UsageError } from "../src/config.js";
+import { fixtureFetch } from "../src/fixtures.js";
 import { kitPolicy, loadPolicy } from "../src/policy.js";
 import { ledgerPreflight, SpendLedger } from "../src/spend.js";
 import { lamportsToSol, solToLamports, usdcToUsd, WSOL_MINT } from "../src/tokens.js";
@@ -199,4 +200,11 @@ test("spend: the larger of the kit's executed total and this agent's prepared to
   assert.ok(b.refusals.some((r) => r.rule === "max_usd_per_day" && r.observed === "25"), "15 executed + 10 = 25 over 20");
   const c = ledgerPreflight(new SpendLedger(() => 0))(policy, facts(null));
   assert.ok(c.refusals.some((r) => r.rule === "unknown_verdict"), "the kit's unknown stays unknown");
+});
+
+test("fixtures: an unrecorded venue request is named on stderr, without its query or body", async (t) => {
+  const printed: string[] = [];
+  t.mock.method(console, "error", (line: string) => printed.push(line));
+  await assert.rejects(fixtureFetch([])("https://venue.example/swap/v1/quote?taker=abc&amount=5", { method: "POST", body: '{"userPublicKey":"abc"}' }), /fixture mode: no recorded response/);
+  assert.deepEqual(printed, ["fixture mode: no recorded response for POST https://venue.example/swap/v1/quote (fixture mode never uses the network)"]);
 });
