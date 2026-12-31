@@ -13,7 +13,8 @@ const SCRIPT = fileURLToPath(new URL("./resolve-latest.mjs", import.meta.url));
 // FAKE_REGISTRY: { name: { version: { dependencies, peerDependencies } } }, newest
 // version last. Ranges are exact ("1.0.0") or a major ("^5"). `npm install`
 // refuses (ERESOLVE) a tree where one direct dependency breaks another's range,
-// or a request naming a spec in FAKE_REFUSE.
+// or a request naming a spec in FAKE_REFUSE. FAKE_NEW_LOCK adds entries to the lockfile
+// it writes; `npm view` of a spec in FAKE_VIEW_FAIL errors.
 const FAKE_NPM = `#!/usr/bin/env node
 const fs = require("fs");
 const args = process.argv.slice(2);
@@ -23,6 +24,7 @@ const split = (s) => { const at = s.lastIndexOf("@"); return at > 0 ? [s.slice(0
 const ok = (v, range) => (range[0] === "^" ? v.split(".")[0] === range.slice(1) : v === range);
 const latest = (name) => Object.keys(registry[name]).at(-1);
 if (cmd === "view") {
+  if (JSON.parse(process.env.FAKE_VIEW_FAIL).includes(rest[0])) process.exit(1);
   const [name, range] = split(rest[0]);
   const field = rest[1];
   const version = range === "latest" ? latest(name) : range;
@@ -46,16 +48,16 @@ for (const [name, version] of Object.entries(all)) {
   packages["node_modules/" + name] = { version, ...meta };
 }
 fs.writeFileSync("package.json", JSON.stringify(pkg));
-fs.writeFileSync("package-lock.json", JSON.stringify({ packages }));
+fs.writeFileSync("package-lock.json", JSON.stringify({ packages: { ...packages, ...JSON.parse(process.env.FAKE_NEW_LOCK) } }));
 `;
 
-function run({ registry, dependencies, devDependencies = {}, lock = {}, refuse = [] }) {
+function run({ registry, dependencies, devDependencies = {}, lock = {}, newLock = {}, refuse = [], viewFail = [] }) {
   const dir = mkdtempSync(join(tmpdir(), "latest-"));
   writeFileSync(join(dir, "npm"), FAKE_NPM);
   chmodSync(join(dir, "npm"), 0o755);
   writeFileSync(join(dir, "package.json"), JSON.stringify({ name: "t", dependencies, devDependencies }));
   writeFileSync(join(dir, "package-lock.json"), JSON.stringify({ packages: lock }));
-  const r = spawnSync(process.execPath, [SCRIPT], { cwd: dir, encoding: "utf8", env: { ...process.env, PATH: `${dir}${delimiter}${process.env.PATH}`, FAKE_REGISTRY: JSON.stringify(registry), FAKE_REFUSE: JSON.stringify(refuse), INJECT_DRIFT: "" } });
+  const r = spawnSync(process.execPath, [SCRIPT], { cwd: dir, encoding: "utf8", env: { ...process.env, PATH: `${dir}${delimiter}${process.env.PATH}`, FAKE_REGISTRY: JSON.stringify(registry), FAKE_REFUSE: JSON.stringify(refuse), FAKE_NEW_LOCK: JSON.stringify(newLock), FAKE_VIEW_FAIL: JSON.stringify(viewFail), INJECT_DRIFT: "" } });
   const calls = readFileSync(join(dir, "npm-calls.log"), "utf8").trim().split("\n").map((l) => JSON.parse(l));
   // Every install, the first try and the retry alike, keeps install scripts off.
   for (const call of calls) assert.ok(call.includes("--ignore-scripts"), `npm ${call.join(" ")}`);
@@ -94,8 +96,17 @@ test("a hold that only a range in the old lockfile asked for fails with the firs
   const { r, installs } = run({ registry: chain(null), dependencies: CHAIN_DEPS, lock, refuse: ["chain-lib@latest"] });
   assert.notEqual(r.status, 0, r.stdout);
   assert.match(r.stderr, /Command failed: npm install chain-lib@latest framework@latest/);
-  assert.match(r.stdout, /nothing in the new tree holds chain-lib below 2\.58\.0/);
+  assert.match(r.stdout, /could not confirm that the new tree holds chain-lib below 2\.58\.0/);
   assert.deepEqual(installs, ["chain-lib@latest framework@latest", "chain-lib@2.38.3 framework@latest"]);
+});
+
+test("a version lookup that fails after the retry does not count as a hold", posix, () => {
+  const lock = { "node_modules/helper": { version: "1.0.0", peerDependencies: { "chain-lib": "2.38.3" } } };
+  const newLock = { "node_modules/helper": { version: "2.0.0", peerDependencies: { "chain-lib": "^2" } } };
+  const { r, installs } = run({ registry: chain(null), dependencies: CHAIN_DEPS, lock, newLock, refuse: ["chain-lib@latest"], viewFail: ["chain-lib@^2"] });
+  assert.notEqual(r.status, 0, r.stdout);
+  assert.match(r.stdout, /could not confirm that the new tree holds chain-lib below 2\.58\.0/);
+  assert.equal(installs.length, 2);
 });
 
 test("the devDependencies retry reads the versions the dependencies retry installed", posix, () => {

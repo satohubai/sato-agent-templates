@@ -220,8 +220,9 @@ export function main(argv = process.argv.slice(2)) {
       // The holds came from the tree before the request. Check them on the new one.
       const lock = JSON.parse(readFileSync("package-lock.json", "utf8"));
       for (const { name, latest } of retry.held) {
-        if (frameworkHold(name, latest, peerRanges(lock, name, retry.direct))) continue;
-        console.log(`framework rule: nothing in the new tree holds ${name} below ${latest}; the first refusal stands`);
+        // No `pick` also covers a version lookup that failed: unconfirmed is not a hold.
+        if (frameworkHold(name, latest, peerRanges(lock, name, retry.direct))?.pick) continue;
+        console.log(`framework rule: could not confirm that the new tree holds ${name} below ${latest}; the first refusal stands`);
         throw e;
       }
       // What was installed, so a later group is not judged by the refused @latest.
