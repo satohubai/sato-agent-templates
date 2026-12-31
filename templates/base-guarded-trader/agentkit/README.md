@@ -66,7 +66,7 @@ const agentkit = await AgentKit.from({
 
 ### Keep viem at 2.38.3
 
-AgentKit 0.10.4 pins `viem` to exactly 2.38.3, and so does this template. `npm install viem@latest` here fails with `ERESOLVE`: from 2.57.16, `viem` declares an optional peer, `mppx`, whose own peers (`next`, React 19) do not fit AgentKit's dependency tree. Move `viem` when AgentKit does.
+AgentKit 0.10.4 pins `viem` to exactly 2.38.3, and so does this template. `npm install viem@latest` here fails with `ERESOLVE`: from 2.57.16, `viem` declares an optional peer, `mppx`, whose own peer `next` brings in React 19, which does not fit AgentKit's dependency tree. Move `viem` when AgentKit does.
 
 ### AgentKit analytics are turned off
 

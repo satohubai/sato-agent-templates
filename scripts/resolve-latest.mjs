@@ -24,6 +24,11 @@
 // broke @solana/kit's peerOptional typescript@^5 (install failed), and viem
 // @latest beside @coinbase/agentkit's exact viem@2.38.3 gave two viem copies
 // whose Client types do not match (typecheck failed).
+//
+// npm can refuse the first request outright, before there is a new tree to read.
+// The request is then made once more, with the same rule applied from the current
+// tree. That retry counts only if the new lockfile still holds each held package
+// below @latest; otherwise the first refusal stands and the lane stays red.
 
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
@@ -136,7 +141,7 @@ function holdRequest(plan, group, inject) {
     direct.push(name);
     lock.packages[`node_modules/${name}`] = { dependencies: npmView(spec, "dependencies")[0], peerDependencies: npmView(spec, "peerDependencies")[0] };
   }
-  let held = false;
+  const held = [];
   const specs = plan[group].map((spec) => {
     const name = spec.slice(0, spec.lastIndexOf("@"));
     if (inject && inject.name === name) return spec;
@@ -145,10 +150,10 @@ function holdRequest(plan, group, inject) {
     const hold = latest && ranges.length ? frameworkHold(name, latest, ranges) : null;
     if (!hold?.pick) return spec;
     console.log(`framework rule: holding ${name} at ${hold.pick} instead of ${latest} (${hold.blockers.join("; ")})`);
-    held = true;
+    held.push({ name, latest });
     return `${name}@${hold.pick}`;
   });
-  return held ? specs : null;
+  return held.length ? { specs, held, direct } : null;
 }
 
 /** Moves any direct dependency that breaks a peer range back to the newest version all ranges accept. */
@@ -209,9 +214,18 @@ export function main(argv = process.argv.slice(2)) {
     try {
       install(plan[group]);
     } catch (e) {
-      const specs = holdRequest(plan, group, inject);
-      if (!specs) throw e;
-      install(specs);
+      const retry = holdRequest(plan, group, inject);
+      if (!retry) throw e;
+      install(retry.specs);
+      // The holds came from the tree before the request. Check them on the new one.
+      const lock = JSON.parse(readFileSync("package-lock.json", "utf8"));
+      for (const { name, latest } of retry.held) {
+        if (frameworkHold(name, latest, peerRanges(lock, name, retry.direct))) continue;
+        console.log(`framework rule: nothing in the new tree holds ${name} below ${latest}; the first refusal stands`);
+        throw e;
+      }
+      // What was installed, so a later group is not judged by the refused @latest.
+      plan[group] = retry.specs;
     }
   }
   respectPeers(pkg, inject);
