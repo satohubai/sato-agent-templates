@@ -13,11 +13,10 @@ Instructions for a coding agent working in this repository.
 
 The kit is vendored: `@satohub/kit` 0.1.1 is installed from `vendor/`, a build of the source commit named in `vendor/README.md`. Rebuild it with `scripts/vendor-kit.sh <ref>` at the repository root; do not edit the tarball.
 
-## Sato OS hand-off (optional)
+## `--mode sato-os` (not available)
 
-- `npm run sato-os:attach -- --url <Sato OS URL> --wallet <0x address>` stores the agent's token in `.sato/sato-os.json`. Never print, log or commit that file.
-- `npm start -- --mode sato-os` (add `--data fixture` offline) proposes allowed intents to Sato OS through `proposeIntent` from `@satohub/kit/sato-os` (`src/sato-os.ts`). Refused intents are never proposed.
-- In this mode the agent never signs or executes. Do not add a signer or an `execute` call to the sato-os path; Sato OS signs after a person approves.
+- The service behind this hand-off is not available right now. Do not run `sato-os:attach` or `--mode sato-os`.
+- Do not add a signer or an `execute` call to that code path.
 
 ## Rules
 
