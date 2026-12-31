@@ -120,7 +120,11 @@ export function fixtureFetch(fixtures: HttpFixture[]): typeof fetch {
     const hit = map.get(httpKey(r.method, r.url, r.body));
     if (!hit) {
       const u = new URL(r.url);
-      throw new TypeError(`fixture mode: no recorded response for ${r.method} ${u.origin}${u.pathname} (fixture mode never uses the network)`);
+      const message = `fixture mode: no recorded response for ${r.method} ${u.origin}${u.pathname} (fixture mode never uses the network)`;
+      // Also printed here: from @satohub/kit 0.2.0 the kit takes URLs out of the errors it reports, so the
+      // thrown message alone no longer says which recording is missing. No query or body is printed.
+      console.error(message);
+      throw new TypeError(message);
     }
     const body = typeof hit.response.body === "string" ? hit.response.body : JSON.stringify(hit.response.body);
     return new Response(body, { status: hit.response.status, headers: { "content-type": "application/json", ...(hit.response.headers ?? {}) } });

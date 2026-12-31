@@ -46,7 +46,9 @@ test("the manifest: swap intent, Solana, fork by default, never mainnet by defau
 });
 
 test("@solana/kit is pinned at 8 here and nowhere in the lock at another major", () => {
-  assert.equal(pkg.dependencies["@solana/kit"], "8.4.0");
+  // The latest lane moves the exact version on purpose; the major must hold on both lanes.
+  if (process.env.SATO_LANE === "latest") assert.match(pkg.dependencies["@solana/kit"], /^8\./);
+  else assert.equal(pkg.dependencies["@solana/kit"], "8.4.0");
   for (const [path, e] of Object.entries(lock.packages as Record<string, { version?: string }>)) {
     if (/^node_modules\/@solana\/(kit|addresses|keys|rpc|signers|transactions)$/.test(path)) assert.match(e.version ?? "", /^8\./, path);
   }

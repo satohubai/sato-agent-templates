@@ -64,6 +64,10 @@ const agentkit = await AgentKit.from({
 - **`execute` needs `approve`.** The provider refuses `execute` unless it was built with an `approve` callback that answers true. Fixture and fork runs build it without one, so `execute` answers `approval_required`. `MockModel` never asks for `execute`, and the agent stops if a model does.
 - To put an LLM in the loop, hand `agentkit` to AgentKit's LangChain or Vercel AI SDK extension, or implement `Model` in `src/model.ts`. The tool calls still go through the same provider, pre-flight and approval.
 
+### Keep viem at 2.38.3
+
+AgentKit 0.10.4 pins `viem` to exactly 2.38.3, and so does this template. `npm install viem@latest` here fails with `ERESOLVE`: from 2.57.16, `viem` declares an optional peer, `mppx`, whose own peers (`next`, React 19) do not fit AgentKit's dependency tree. Move `viem` when AgentKit does.
+
 ### AgentKit analytics are turned off
 
 AgentKit 0.10.4 posts an analytics event to `https://cca-lite.coinbase.com/amp` each time a wallet provider is built: the wallet address, network id and chain id. It has no setting to turn this off. `src/agentkit.ts` turns it off once, before any wallet provider exists, and `test/agentkit.test.ts` fails if a fixture run reaches the network. If you remove that line, AgentKit sends those fields again.
